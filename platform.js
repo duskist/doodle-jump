@@ -7,7 +7,7 @@ export default class Platform {
     }
 
     display() {
-        fill(80, 190, 90);
+        fill(210, 190, 20);
         rect(this.x, this.y, this.w, this.h, 6);
     }
 }

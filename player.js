@@ -3,7 +3,7 @@ export default class Player {
         this.x = x;
         this.y = y;
         this.w = 35;
-        this.h = 35;
+        this.h = 45;
         this.speed = 5;
 
         //vertical physics
@@ -53,7 +53,7 @@ export default class Player {
     display() {
         fill(255, 15, 160);
         stroke(40);
-        strokeWeight(2);
+        strokeWeight(1);
         rect(this.x, this.y, this.w, this.h, 8);
     }
 }
