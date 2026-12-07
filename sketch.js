@@ -2,7 +2,7 @@ import Player from "./player.js";
 import Platform from "./platform.js";
 
 let player;
-let platforms = []; // Array to store all Platform objects
+let platforms = []; //array to store all Platform objects
 const PLATFORM_COUNT = 7;
 
 function setup() {
@@ -19,14 +19,12 @@ function startWorld() {
         let y = height - i * spacing - 40;
 
         // Put the very first platform directly under the player so you never fall immediately
-        let x;
         if (i === 0) {
-            x = width / 2 - 40;
+            platforms.push(new Platform(width / 2 - 40, y, "normal"));
         } else {
-            x = random(10, width - 90);
+            let type = random(["normal", "normal", "moving", "breaking"]);
+            platforms.push(new Platform(random(10, width - 90), y, type));
         }
-
-        platforms.push(new Platform(x, y));
     }
 
     player = new Player(width / 2 - 17, height - 100);
@@ -40,14 +38,19 @@ function draw() {
 
     // Loop through every platform to draw it and check if the player landed on it
     for (let p of platforms) {
+        p.update();
         p.display();
 
-        if (player.landsOn(p)) {
-            player.jump();
+        if (!p.broken && player.landsOn(p)) {
+            if (p.type === "breaking") {
+                p.broken = true;
+            } else {
+                player.jump();
+            }
         }
     }
 
-    // Camera scroll: when the player climbs above the middle of the screen, 
+    // Camera scroll: when the player climbs above the middle of the screen,
     // hold the player at the midpoint and push all platforms downward
     if (player.y < height / 2) {
         let scrollAmount = height / 2 - player.y;
@@ -66,7 +69,8 @@ function draw() {
             // Spawn a new platform above the current highest platform
             let highestY = getHighestPlatformY();
             let spacing = height / PLATFORM_COUNT;
-            platforms.push(new Platform(random(10, width - 90), highestY - spacing));
+            let type = random(["normal", "normal", "moving", "breaking"]);
+            platforms.push(new Platform(random(10, width - 90), highestY - spacing, type));
         }
     }
 
