@@ -2,8 +2,9 @@ import Player from "./player.js";
 import Platform from "./platform.js";
 
 let player;
-let platforms = []; //array to store all Platform objects
+let platforms = []; // Array to store all Platform objects
 const PLATFORM_COUNT = 7;
+let lastWasBreaking = false; //this is the thing that allows us to not have two breaking platforms in a row
 
 function setup() {
     createCanvas(400, 600);
@@ -12,6 +13,7 @@ function setup() {
 
 function startWorld() {
     platforms = [];
+    lastWasBreaking = false;
     let spacing = height / PLATFORM_COUNT;
 
     // Fill the platforms array from the bottom of the screen to the top
@@ -22,7 +24,16 @@ function startWorld() {
         if (i === 0) {
             platforms.push(new Platform(width / 2 - 40, y, "normal"));
         } else {
-            let type = random(["normal", "normal", "moving", "breaking"]);
+            let type;
+            if (lastWasBreaking) {
+                type = random(["normal", "moving"]);
+                lastWasBreaking = false;
+            } else {
+                type = random(["normal", "normal", "moving", "breaking"]);
+                if (type === "breaking") {
+                    lastWasBreaking = true;
+                }
+            }
             platforms.push(new Platform(random(10, width - 90), y, type));
         }
     }
@@ -69,7 +80,18 @@ function draw() {
             // Spawn a new platform above the current highest platform
             let highestY = getHighestPlatformY();
             let spacing = height / PLATFORM_COUNT;
-            let type = random(["normal", "normal", "moving", "breaking"]);
+
+            let type;
+            if (lastWasBreaking) {
+                type = random(["normal", "moving"]);
+                lastWasBreaking = false;
+            } else {
+                type = random(["normal", "normal", "moving", "breaking"]);
+                if (type === "breaking") {
+                    lastWasBreaking = true;
+                }
+            }
+
             platforms.push(new Platform(random(10, width - 90), highestY - spacing, type));
         }
     }
