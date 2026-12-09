@@ -2,9 +2,14 @@ import Player from "./player.js";
 import Platform from "./platform.js";
 
 let player;
+let playerImg; // to hold player image
 let platforms = []; // Array to store all Platform objects
 const PLATFORM_COUNT = 7;
 let lastWasBreaking = false; //this is the thing that allows us to not have two breaking platforms in a row
+
+function preload() {
+    playerImg = loadImage("player.png");
+}
 
 function setup() {
     createCanvas(400, 600);
@@ -38,7 +43,7 @@ function startWorld() {
         }
     }
 
-    player = new Player(width / 2 - 17, height - 100);
+    player = new Player(width / 2 - 17, height - 100, playerImg);
 }
 
 function draw() {
@@ -114,6 +119,6 @@ function getHighestPlatformY() {
     }
     return highestY;
 }
-
+window.preload = preload;
 window.setup = setup;
 window.draw = draw;

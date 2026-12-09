@@ -1,9 +1,10 @@
 export default class Player {
-    constructor(x, y) {
+    constructor(x, y, img) {
         this.x = x;
         this.y = y;
         this.w = 35;
         this.h = 45;
+        this.img = img; // stores the loaded image for the player
         this.speed = 5;
 
         //vertical physics
@@ -49,11 +50,8 @@ export default class Player {
 
         return isFalling && horizontalHit && verticalHit;
     }
-    // draws the player as a rectangle and colors it 
+    // draws the player as an image
     display() {
-        fill(255, 15, 160);
-        stroke(40);
-        strokeWeight(1);
-        rect(this.x, this.y, this.w, this.h, 8);
+        image(this.img, this.x, this.y, this.w, this.h);
     }
 }
