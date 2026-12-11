@@ -4,7 +4,7 @@ export default class Player {
         this.y = y;
         this.w = 35;
         this.h = 45;
-        this.img = img; // stores the loaded image for the player
+        this.img = img; // stores the loaded image for the player "this" assigns parameter to the player object so it can be used in other methods of the class
         this.speed = 5;
 
         //vertical physics
@@ -21,7 +21,7 @@ export default class Player {
             this.x += this.speed;
         }
 
-        // screen wrapping
+        // screen wrapping loop: if the player moves off one side of the screen, they appear on the other side
         if (this.x > width) {
             this.x = -this.w;
         }

@@ -5,7 +5,11 @@ let player;
 let playerImg; // to hold player image
 let platforms = []; // Array to store all Platform objects
 const PLATFORM_COUNT = 7;
-let lastWasBreaking = false; //this is the thing that allows us to not have two breaking platforms in a row
+let lastWasBreaking = false; // allows us to not have two breaking platforms in a row
+
+let gameState = "START"; // Can be "START", "PLAYING", or "GAME_OVER"
+let score = 0;
+let highScore = 0;
 
 function preload() {
     playerImg = loadImage("player.png");
@@ -19,6 +23,7 @@ function setup() {
 function startWorld() {
     platforms = [];
     lastWasBreaking = false;
+    score = 0; // Reset score on new game
     let spacing = height / PLATFORM_COUNT;
 
     // Fill the platforms array from the bottom of the screen to the top
@@ -49,6 +54,16 @@ function startWorld() {
 function draw() {
     background(245, 243, 235);
 
+    if (gameState === "START") {
+        drawStartScreen();
+    } else if (gameState === "PLAYING") {
+        playGame();
+    } else if (gameState === "GAME_OVER") {
+        drawGameOverScreen();
+    }
+}
+
+function playGame() {
     player.move();
     player.applyGravity();
 
@@ -71,6 +86,7 @@ function draw() {
     if (player.y < height / 2) {
         let scrollAmount = height / 2 - player.y;
         player.y = height / 2;
+        score += scrollAmount * 0.1; // Add height climbed to score
 
         for (let p of platforms) {
             p.y += scrollAmount;
@@ -101,12 +117,78 @@ function draw() {
         }
     }
 
-    // Temporary restart if you fall off the bottom (we will replace this with a Game Over screen next)
-    if (player.y > height) {
-        startWorld();
-    }
-
     player.display();
+    drawScore();
+
+    // Switch to Game Over screen if the player falls off the bottom
+    if (player.y > height) {
+        if (score > highScore) {
+            highScore = score;
+        }
+        gameState = "GAME_OVER";
+    }
+}
+
+function drawScore() {
+    fill(40);
+    noStroke();
+    textAlign(LEFT, TOP);
+    textSize(20);
+    text("Score: " + floor(score), 15, 15);
+}
+
+function drawStartScreen() {
+    // Draw the starting platforms and player in the background as a live preview
+    for (let p of platforms) {
+        p.display();
+    }
+    player.display();
+
+    // Semi-transparent overlay so text is easy to read
+    fill(245, 243, 235, 210);
+    noStroke();
+    rect(0, 0, width, height);
+
+    fill(40);
+    textAlign(CENTER, CENTER);
+    textSize(38);
+    text("DOODLE JUMP", width / 2, height / 2 - 80);
+
+    textSize(16);
+    text("Move: A / D or Left / Right Arrows", width / 2, height / 2 - 20);
+
+    textSize(20);
+    text("Press SPACE or Click to Start", width / 2, height / 2 + 40);
+}
+
+function drawGameOverScreen() {
+    fill(40);
+    noStroke();
+    textAlign(CENTER, CENTER);
+
+    textSize(38);
+    text("GAME OVER", width / 2, height / 2 - 80);
+
+    textSize(22);
+    text("Final Score: " + floor(score), width / 2, height / 2 - 20);
+    text("Best Score: " + floor(highScore), width / 2, height / 2 + 15);
+
+    textSize(18);
+    text("Press SPACE or Click to Play Again", width / 2, height / 2 + 75);
+}
+
+function keyPressed() {
+    if (key === " " && (gameState === "START" || gameState === "GAME_OVER")) {
+        startWorld();
+        gameState = "PLAYING";
+    }
+}
+
+function mousePressed() {
+    if (gameState === "START" || gameState === "GAME_OVER") {
+        startWorld();
+        gameState = "PLAYING";
+    }
 }
 
 // Helper function to find the highest platform (smallest y value)
@@ -119,6 +201,9 @@ function getHighestPlatformY() {
     }
     return highestY;
 }
+
 window.preload = preload;
 window.setup = setup;
 window.draw = draw;
+window.keyPressed = keyPressed;
+window.mousePressed = mousePressed;
