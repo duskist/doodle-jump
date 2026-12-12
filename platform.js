@@ -40,6 +40,6 @@ export default class Platform {
             fill(175, 110, 60); // Brown
         }
 
-        rect(this.x, this.y, this.w, this.h, 6);
+        rect(this.x, this.y, this.w, this.h, 1);
     }
 }
