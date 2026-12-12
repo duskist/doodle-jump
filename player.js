@@ -12,7 +12,7 @@ export default class Player {
         this.gravity = 0.4;
         this.jumpForce = -12;
     }
-
+    // horizontal movement
     move() {
         if (keyIsDown(LEFT_ARROW) || keyIsDown(65)) {
             this.x -= this.speed;
@@ -50,7 +50,7 @@ export default class Player {
 
         return isFalling && horizontalHit && verticalHit;
     }
-    // draws the player as an image
+    // draws the player as an image character 
     display() {
         image(this.img, this.x, this.y, this.w, this.h);
     }

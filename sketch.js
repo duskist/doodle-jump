@@ -52,7 +52,7 @@ function startWorld() {
 }
 
 function draw() {
-    background(245, 243, 235);
+    background(243, 216, 252);
 
     if (gameState === "START") {
         drawStartScreen();
@@ -151,7 +151,8 @@ function drawStartScreen() {
 
     fill(40);
     textAlign(CENTER, CENTER);
-    textSize(38);
+    textFont("monospace");
+    textSize(48);
     text("DOODLE JUMP", width / 2, height / 2 - 80);
 
     textSize(16);
@@ -166,7 +167,8 @@ function drawGameOverScreen() {
     noStroke();
     textAlign(CENTER, CENTER);
 
-    textSize(38);
+    textFont("monospace");
+    textSize(48);
     text("GAME OVER", width / 2, height / 2 - 80);
 
     textSize(22);
